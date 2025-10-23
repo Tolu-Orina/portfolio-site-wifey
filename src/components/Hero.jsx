@@ -147,7 +147,7 @@ const Hero = () => {
                   className="relative bg-white rounded-3xl p-2 shadow-2xl"
                 >
                   <img
-                    src="/blessing-photo.jpg"
+                    src="/hugo_bloms.jpg"
                     alt="Blessing Ojugbeli - Product Manager"
                     className="w-80 h-80 md:w-96 md:h-96 object-cover rounded-2xl"
                   />
