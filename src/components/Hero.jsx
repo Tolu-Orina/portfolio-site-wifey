@@ -8,11 +8,10 @@ const Hero = () => {
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-secondary-50">
-      {/* Background decoration */}
+      {/* Background decoration - Reduced for memory optimization */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-        <div className="absolute top-40 left-40 w-80 h-80 bg-primary-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-50"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-50"></div>
       </div>
 
       <div className="container-custom section-padding relative z-10">
@@ -153,22 +152,14 @@ const Hero = () => {
                   />
                 </motion.div>
 
-                {/* Floating elements */}
-                <motion.div
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center"
-                >
+                {/* Floating elements - Simplified for memory optimization */}
+                <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-white" />
-                </motion.div>
+                </div>
 
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ duration: 2.5, repeat: Infinity, delay: 1 }}
-                  className="absolute -bottom-4 -left-4 w-6 h-6 bg-secondary-500 rounded-full flex items-center justify-center"
-                >
+                <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-secondary-500 rounded-full flex items-center justify-center">
                   <Sparkles className="w-3 h-3 text-white" />
-                </motion.div>
+                </div>
               </motion.div>
 
               {/* Background decorative elements */}

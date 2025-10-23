@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import { ExternalLink, Monitor, Users, Target, TrendingUp } from 'lucide-react'
 import { useState } from 'react'
+import React from 'react'
 
 const Projects = () => {
-  const products = [
+  const products = React.useMemo(() => [
     {
       title: "Agbon Style",
       company: "Lifestyle Media Platform",
@@ -94,10 +95,10 @@ const Projects = () => {
       impact: "Streamlined event management processes and improved user satisfaction",
       url: "https://events.cecurestream.com/"
     }
-  ]
+  ], [])
 
-  // Responsive Iframe Component with fallback
-  const ResponsiveIframe = ({ src, title }) => {
+  // Optimized Responsive Iframe Component with fallback
+  const ResponsiveIframe = React.memo(({ src, title }) => {
     // Get backup image based on URL
     const getBackupImage = (url) => {
       if (url.includes('cil.academy')) return '/cil-academy-lms.png'
@@ -116,6 +117,7 @@ const Projects = () => {
             src={backupImage}
             alt={`${title} preview`}
             className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
           />
         </div>
       )
@@ -125,14 +127,14 @@ const Projects = () => {
     const [iframeError, setIframeError] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
     
-    const handleIframeError = () => {
+    const handleIframeError = React.useCallback(() => {
       setIframeError(true)
       setIsLoading(false)
-    }
+    }, [])
 
-    const handleIframeLoad = () => {
+    const handleIframeLoad = React.useCallback(() => {
       setIsLoading(false)
-    }
+    }, [])
 
     if (iframeError) {
       return (
@@ -172,7 +174,7 @@ const Projects = () => {
         />
       </div>
     )
-  }
+  })
 
   return (
     <section id="projects" className="section-padding bg-gray-50">
